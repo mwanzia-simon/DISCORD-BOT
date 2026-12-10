@@ -2,6 +2,8 @@
 
 **Neuron** is a Discord-based student productivity bot designed to help university students manage their everyday academic tasks directly from Discord.
 
+**Live site:** [neuron-discord-bot.vercel.app](https://neuron-discord-bot.vercel.app)
+
 ![banner_image](./docs/neuron.png)
 
 It helps students keep track of **tasks, assignments, deadlines, class schedules, and reminders** without needing to leave their Discord server.
@@ -182,14 +184,17 @@ cd DISCORD-BOT
 npm install
 ```
 
-### 3. Create a `.env` file
+### 3. Configure environment variables
 
-Create a `.env` file in the project root:
+Copy `.env.example` to `.env` in the project root, then replace the placeholder values:
 
 ```env
 BOT_TOKEN=your_discord_bot_token
 MONGO_URI=your_mongodb_connection_string
+PORT=3000
 ```
+
+`PORT` is optional and defaults to `3000`.
 
 ### 4. Start the bot
 
