@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { Client, GatewayIntentBits } from "discord.js";
 import http from "http";
+import { readFile } from "node:fs/promises";
 import { startReminderScheduler } from "./services/reminder.scheduler.js";
 import {
   handleAddTask,
@@ -126,12 +127,36 @@ await connectDB();
 
 const PORT = process.env.PORT || 3000;
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, {
-    "Content-Type": "text/plain",
-  });
+const publicDirectory = new URL("../public/", import.meta.url);
 
-  res.end("Neuron is running!");
+const server = http.createServer(async (req, res) => {
+  if (req.method !== "GET") {
+    res.writeHead(405, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Method not allowed");
+    return;
+  }
+
+  const resources = {
+    "/": { file: "index.html", contentType: "text/html; charset=utf-8" },
+    "/assets/favicon.png": { file: "assets/favicon.png", contentType: "image/png" },
+  };
+  const resource = resources[new URL(req.url, "http://localhost").pathname];
+
+  if (!resource) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Not found");
+    return;
+  }
+
+  try {
+    const content = await readFile(new URL(resource.file, publicDirectory));
+    res.writeHead(200, { "Content-Type": resource.contentType });
+    res.end(content);
+  } catch (error) {
+    console.error(`Failed to serve ${resource.file}:`, error);
+    res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Unable to load Neuron");
+  }
 });
 
 server.listen(PORT, () => {

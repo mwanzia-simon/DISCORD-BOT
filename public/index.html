@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a35">
+    <meta name="description" content="Meet Neuron, the Discord study companion that keeps your tasks, assignments, classes, and reminders in one place.">
+    <title>Neuron — Your campus, in sync</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172541;
+        --muted: #64728b;
+        --navy: #101a35;
+        --blue: #387fe0;
+        --blue-light: #eaf3ff;
+        --orange: #ffb84d;
+        --paper: #f7f9fc;
+        --line: #e6ebf2;
+        --white: #fff;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      code,
+      pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        right: 0;
+        left: 0;
+        color: var(--white);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 84px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgb(255 255 255 / 12%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 1.12rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        color: #c3cce0;
+        font-size: 0.9rem;
+      }
+
+      .nav-links a:hover,
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      .nav-links .nav-cta {
+        padding: 9px 16px;
+        border: 1px solid rgb(255 255 255 / 30%);
+        border-radius: 9px;
+        color: var(--white);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 154px 0 96px;
+        color: var(--white);
+        background:
+          radial-gradient(ellipse at 82% 55%, rgb(56 127 224 / 30%), transparent 35%),
+          radial-gradient(ellipse at 9% 100%, rgb(56 127 224 / 17%), transparent 37%),
+          var(--navy);
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -100px;
+        bottom: -240px;
+        width: 600px;
+        height: 600px;
+        border: 1px solid rgb(255 255 255 / 7%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 60px rgb(255 255 255 / 2%), 0 0 0 120px rgb(255 255 255 / 2%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        align-items: center;
+        gap: 72px;
+        grid-template-columns: 1fr 0.88fr;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #bfd8ff;
+        font-size: 0.76rem;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow: 0 0 14px rgb(255 184 77 / 70%);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin: 20px 0;
+        font-size: clamp(3.1rem, 6vw, 5.3rem);
+        font-weight: 760;
+        letter-spacing: -0.075em;
+        line-height: 0.99;
+      }
+
+      h1 span {
+        color: #78b9ff;
+      }
+
+      .hero-copy > p {
+        max-width: 510px;
+        margin-bottom: 30px;
+        color: #bdc8dc;
+        font-size: 1.08rem;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        transition: transform 160ms ease, background 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        color: #18243c;
+        background: var(--orange);
+      }
+
+      .button-primary:hover {
+        background: #ffc96f;
+      }
+
+      .button-secondary {
+        border-color: rgb(255 255 255 / 22%);
+        color: var(--white);
+        background: rgb(255 255 255 / 5%);
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 22px 0 0;
+        color: #94a3bd;
+        font-size: 0.82rem;
+      }
+
+      .hero-note svg {
+        flex: 0 0 auto;
+        color: #7bc5a1;
+      }
+
+      .chat-card {
+        position: relative;
+        padding: 18px;
+        border: 1px solid rgb(255 255 255 / 13%);
+        border-radius: 18px;
+        background: rgb(255 255 255 / 7%);
+        box-shadow: 0 28px 80px rgb(0 0 0 / 24%);
+        backdrop-filter: blur(12px);
+      }
+
+      .chat-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 1px 3px 16px;
+        border-bottom: 1px solid rgb(255 255 255 / 10%);
+        color: #c2cce0;
+        font-size: 0.77rem;
+      }
+
+      .chat-top span:last-child {
+        margin-left: auto;
+        color: #7bc5a1;
+      }
+
+      .chat-body {
+        display: grid;
+        gap: 18px;
+        padding: 20px 2px 6px;
+      }
+
+      .chat-message {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+      }
+
+      .chat-message img {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        border-radius: 11px;
+      }
+
+      .chat-message.user img {
+        display: grid;
+        place-items: center;
+        color: #d7e3f7;
+        background: #34425e;
+        font-size: 0.71rem;
+        font-weight: 700;
+      }
+
+      .chat-content {
+        min-width: 0;
+      }
+
+      .chat-name {
+        margin-bottom: 4px;
+        color: #9eacc5;
+        font-size: 0.7rem;
+      }
+
+      .chat-name strong {
+        margin-right: 6px;
+        color: #f4f6fb;
+        font-size: 0.78rem;
+      }
+
+      .chat-bubble {
+        display: inline-block;
+        padding: 9px 11px;
+        border: 1px solid rgb(255 255 255 / 8%);
+        border-radius: 4px 11px 11px;
+        color: #e2e8f4;
+        background: rgb(255 255 255 / 7%);
+        font-size: 0.78rem;
+      }
+
+      .chat-bubble code {
+        color: #ffd18a;
+        font-size: 0.76rem;
+      }
+
+      .reply-card {
+        width: min(100%, 300px);
+        padding: 12px;
+        border-left: 3px solid var(--orange);
+        border-radius: 3px 9px 9px 3px;
+        color: #d9e2f2;
+        background: rgb(255 255 255 / 7%);
+        font-size: 0.77rem;
+      }
+
+      .reply-title {
+        margin-bottom: 10px;
+        color: var(--white);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .reply-task {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .reply-task + .reply-task {
+        margin-top: 7px;
+      }
+
+      .task-check {
+        width: 15px;
+        height: 15px;
+        border: 1px solid #6f82a2;
+        border-radius: 5px;
+      }
+
+      .task-check.done {
+        border-color: #61c898;
+        background: #61c898;
+        box-shadow: inset 0 0 0 3px #18394a;
+      }
+
+      .chat-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 17px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: #8392ad;
+        background: rgb(0 0 0 / 13%);
+        font-size: 0.72rem;
+      }
+
+      .chat-footer span:last-child {
+        margin-left: auto;
+        color: #b6c4dc;
+      }
+
+      .section {
+        padding: 94px 0;
+      }
+
+      .section-heading {
+        max-width: 620px;
+        margin: 0 auto 42px;
+        text-align: center;
+      }
+
+      .section-kicker {
+        margin-bottom: 12px;
+        color: var(--blue);
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 12px;
+        font-size: clamp(2rem, 4vw, 2.85rem);
+        letter-spacing: -0.06em;
+        line-height: 1.1;
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .feature-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .feature-card {
+        min-height: 205px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--white);
+        transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-4px);
+        border-color: #cbdcf5;
+        box-shadow: 0 14px 35px rgb(22 46 83 / 8%);
+      }
+
+      .feature-icon {
+        display: grid;
+        width: 43px;
+        height: 43px;
+        margin-bottom: 19px;
+        place-items: center;
+        border-radius: 12px;
+        color: #2764bc;
+        background: var(--blue-light);
+      }
+
+      .feature-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .feature-card:nth-child(2) .feature-icon {
+        color: #a66a0c;
+        background: #fff3dc;
+      }
+
+      .feature-card:nth-child(3) .feature-icon {
+        color: #6552b7;
+        background: #f0edff;
+      }
+
+      .feature-card:nth-child(4) .feature-icon {
+        color: #188063;
+        background: #e5f7f0;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 7px;
+        font-size: 1rem;
+        letter-spacing: -0.025em;
+      }
+
+      .feature-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .commands-section {
+        background: #eef3f9;
+      }
+
+      .commands-layout {
+        display: grid;
+        align-items: start;
+        gap: 38px;
+        grid-template-columns: 0.7fr 1.3fr;
+      }
+
+      .commands-intro {
+        position: sticky;
+        top: 24px;
+      }
+
+      .commands-intro h2 {
+        margin: 10px 0 14px;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        letter-spacing: -0.06em;
+        line-height: 1.08;
+      }
+
+      .commands-intro > p {
+        margin-bottom: 22px;
+        color: var(--muted);
+      }
+
+      .prefix-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        border: 1px solid #dfe7f1;
+        border-radius: 8px;
+        color: #53627a;
+        background: var(--white);
+        font-size: 0.78rem;
+      }
+
+      .prefix-chip code {
+        color: #2764bc;
+        font-weight: 700;
+      }
+
+      .command-groups {
+        display: grid;
+        gap: 12px;
+      }
+
+      .command-group {
+        padding: 19px 21px;
+        border: 1px solid #e1e8f1;
+        border-radius: 13px;
+        background: var(--white);
+      }
+
+      .command-group h3 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 13px;
+        font-size: 0.94rem;
+      }
+
+      .command-group h3 span {
+        display: grid;
+        width: 27px;
+        height: 27px;
+        place-items: center;
+        border-radius: 8px;
+        color: #2764bc;
+        background: var(--blue-light);
+      }
+
+      .command-row {
+        display: grid;
+        align-items: baseline;
+        gap: 16px;
+        grid-template-columns: minmax(185px, 0.9fr) 1.1fr;
+        padding: 8px 0;
+        border-top: 1px solid #f0f3f7;
+        font-size: 0.81rem;
+      }
+
+      .command-row code {
+        color: #285d9f;
+        font-size: 0.77rem;
+        overflow-wrap: anywhere;
+      }
+
+      .command-row span {
+        color: var(--muted);
+      }
+
+      .example-section {
+        padding: 78px 0;
+        color: var(--white);
+        background:
+          radial-gradient(ellipse at 90% 50%, rgb(56 127 224 / 23%), transparent 37%),
+          var(--navy);
+      }
+
+      .example-grid {
+        display: grid;
+        align-items: center;
+        gap: 65px;
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .example-copy .section-kicker {
+        color: #8dbfff;
+      }
+
+      .example-copy h2 {
+        margin: 8px 0 14px;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        letter-spacing: -0.06em;
+        line-height: 1.1;
+      }
+
+      .example-copy p {
+        margin-bottom: 0;
+        color: #bac6db;
+      }
+
+      .code-window {
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 13%);
+        border-radius: 13px;
+        background: #0b1429;
+        box-shadow: 0 20px 50px rgb(0 0 0 / 18%);
+      }
+
+      .code-window-top {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 13px 15px;
+        border-bottom: 1px solid rgb(255 255 255 / 9%);
+        color: #8795ae;
+        font-size: 0.73rem;
+      }
+
+      .window-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ff7b71;
+      }
+
+      .window-dot:nth-child(2) {
+        background: #ffc65e;
+      }
+
+      .window-dot:nth-child(3) {
+        margin-right: 6px;
+        background: #69c98e;
+      }
+
+      .code-window pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 20px;
+        color: #d3dded;
+        font-size: 0.82rem;
+        line-height: 1.9;
+      }
+
+      .code-window .prompt {
+        color: #78b9ff;
+      }
+
+      .code-window .value {
+        color: #ffd18a;
+      }
+
+      .steps {
+        display: grid;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .step {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        color: #c5d0e2;
+        font-size: 0.84rem;
+      }
+
+      .step-number {
+        display: grid;
+        width: 25px;
+        height: 25px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 16%);
+        border-radius: 8px;
+        color: #ffd18a;
+        font-size: 0.73rem;
+        font-weight: 700;
+      }
+
+      .stack-section {
+        padding: 62px 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      .stack-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .stack-label {
+        margin-right: 8px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 650;
+      }
+
+      .stack-tag {
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: #48566e;
+        background: #fbfcfe;
+        font-size: 0.76rem;
+        font-weight: 650;
+      }
+
+      footer {
+        padding: 25px 0;
+        color: #aeb9ce;
+        background: var(--navy);
+        font-size: 0.79rem;
+      }
+
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--white);
+        font-weight: 700;
+      }
+
+      .footer-brand img {
+        width: 25px;
+        height: 25px;
+        border-radius: 7px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          gap: 46px;
+          grid-template-columns: 1fr 0.9fr;
+        }
+
+        .feature-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .commands-layout {
+          gap: 24px;
+          grid-template-columns: 0.75fr 1.25fr;
+        }
+
+        .command-row {
+          gap: 8px;
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .shell {
+          width: min(100% - 36px, 520px);
+        }
+
+        .nav {
+          min-height: 72px;
+        }
+
+        .nav-links {
+          gap: 16px;
+          font-size: 0.8rem;
+        }
+
+        .nav-links a:first-child {
+          display: none;
+        }
+
+        .nav-links .nav-cta {
+          padding: 7px 10px;
+        }
+
+        .hero {
+          padding: 126px 0 68px;
+        }
+
+        .hero-grid,
+        .example-grid,
+        .commands-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          gap: 42px;
+        }
+
+        h1 {
+          font-size: clamp(3rem, 14vw, 4.2rem);
+        }
+
+        .section {
+          padding: 68px 0;
+        }
+
+        .section-heading {
+          margin-bottom: 30px;
+          text-align: left;
+        }
+
+        .feature-grid {
+          gap: 11px;
+        }
+
+        .feature-card {
+          min-height: 0;
+          padding: 17px;
+        }
+
+        .feature-card h3 {
+          font-size: 0.92rem;
+        }
+
+        .feature-card p {
+          font-size: 0.78rem;
+        }
+
+        .feature-icon {
+          margin-bottom: 13px;
+        }
+
+        .commands-intro {
+          position: static;
+        }
+
+        .command-row {
+          grid-template-columns: minmax(160px, 0.9fr) 1.1fr;
+        }
+
+        .example-section {
+          padding: 66px 0;
+        }
+
+        .example-grid {
+          gap: 30px;
+        }
+
+        .footer-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 390px) {
+        .shell {
+          width: calc(100% - 28px);
+        }
+
+        .nav-links {
+          gap: 11px;
+        }
+
+        .nav-links a:nth-child(2) {
+          display: none;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .command-row {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-links {
+          gap: 13px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Neuron home">
+          <img src="assets/favicon.png" alt="">
+          <span>neuron</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#commands">Commands</a>
+          <a href="#getting-started" class="nav-cta">Get started <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Your student life, in sync</div>
+            <h1>Make room for <span>what matters.</span></h1>
+            <p>Meet the Discord study companion that keeps your tasks, deadlines, classes, and reminders right where your community already is.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="#commands">Explore commands <span aria-hidden="true">↓</span></a>
+              <a class="button button-secondary" href="https://github.com/mwanzia-simon/DISCORD-BOT">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-note">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Simple commands. Persistent data. Less to keep in your head.
+            </p>
+          </div>
+
+          <div class="chat-card" aria-label="Example of Neuron responding to a Discord command">
+            <div class="chat-top"><span>●</span><span>#</span><span>study-room</span><span>● online</span></div>
+            <div class="chat-body">
+              <div class="chat-message user">
+                <img src="assets/favicon.png" alt="">
+                <div class="chat-content">
+                  <div class="chat-name"><strong>You</strong> just now</div>
+                  <div class="chat-bubble"><code>!tasks</code></div>
+                </div>
+              </div>
+              <div class="chat-message">
+                <img src="assets/favicon.png" alt="Neuron">
+                <div class="chat-content">
+                  <div class="chat-name"><strong>Neuron</strong> APP · just now</div>
+                  <div class="reply-card">
+                    <div class="reply-title">📚 Your Tasks</div>
+                    <div class="reply-task"><span class="task-check"></span> Review lecture notes</div>
+                    <div class="reply-task"><span class="task-check done"></span> Finish OOP assignment</div>
+                    <div class="reply-task"><span class="task-check"></span> Prepare for database lab</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-footer"><span>＋</span><span>Message #study-room</span><span>↗</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="shell">
+          <div class="section-heading">
+            <div class="section-kicker">A little more headspace</div>
+            <h2>Your academic life, organized.</h2>
+            <p>Everything you need to stay on top of the semester, without switching apps.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M3 9v10a2 2 0 0 0 2 2M10 10h7M10 14h7M10 18h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <h3>Tasks that get done</h3>
+              <p>Add, review, complete, and remove tasks. Your list stays saved in MongoDB.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <h3>Deadlines in view</h3>
+              <p>Keep assignments together and check how much time is left before they're due.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3M14 14h3M8 17h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <h3>A schedule that sticks</h3>
+              <p>See your week, check today's classes, or find your next class and countdown.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Reminders, right on time</h3>
+              <p>Set a reminder in minutes, hours, or days. Neuron sends you a Discord DM.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section commands-section" id="commands">
+        <div class="shell commands-layout">
+          <div class="commands-intro">
+            <div class="section-kicker">The command reference</div>
+            <h2>One prefix.<br>Plenty of progress.</h2>
+            <p>Use Neuron in your Discord server with a few easy-to-remember commands.</p>
+            <span class="prefix-chip">Command prefix <code>!</code></span>
+          </div>
+          <div class="command-groups">
+            <article class="command-group">
+              <h3><span aria-hidden="true">✓</span> Tasks</h3>
+              <div class="command-row"><code>!addtask &lt;task&gt;</code><span>Add a new task</span></div>
+              <div class="command-row"><code>!tasks</code><span>View your tasks</span></div>
+              <div class="command-row"><code>!done &lt;number&gt;</code><span>Mark a task as complete</span></div>
+              <div class="command-row"><code>!delete &lt;number&gt;</code><span>Delete a task</span></div>
+            </article>
+            <article class="command-group">
+              <h3><span aria-hidden="true">▤</span> Assignments</h3>
+              <div class="command-row"><code>!addassignment &lt;title&gt; &lt;date&gt;</code><span>Add an assignment and due date</span></div>
+              <div class="command-row"><code>!assignments</code><span>View your assignments</span></div>
+              <div class="command-row"><code>!deadline &lt;number&gt;</code><span>Check time remaining</span></div>
+            </article>
+            <article class="command-group">
+              <h3><span aria-hidden="true">▦</span> Class schedule</h3>
+              <div class="command-row"><code>!addclass &lt;details&gt;</code><span>Add a class to your week</span></div>
+              <div class="command-row"><code>!schedule</code><span>View your weekly schedule</span></div>
+              <div class="command-row"><code>!today</code><span>See today's classes</span></div>
+              <div class="command-row"><code>!nextclass</code><span>Find your next class</span></div>
+            </article>
+            <article class="command-group">
+              <h3><span aria-hidden="true">◷</span> Reminders &amp; help</h3>
+              <div class="command-row"><code>!remind &lt;time&gt; &lt;message&gt;</code><span>Set a timed reminder</span></div>
+              <div class="command-row"><code>!reminders</code><span>View active reminders</span></div>
+              <div class="command-row"><code>!help</code><span>Show available commands</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="example-section" id="getting-started">
+        <div class="shell example-grid">
+          <div class="example-copy">
+            <div class="section-kicker">Up and running</div>
+            <h2>Get back to your studies. Neuron's got the details.</h2>
+            <p>Set up the bot from the project source, connect your Discord bot and MongoDB, and keep your server's study plans moving.</p>
+            <div class="steps">
+              <div class="step"><span class="step-number">1</span><span>Install the project dependencies.</span></div>
+              <div class="step"><span class="step-number">2</span><span>Configure <code>BOT_TOKEN</code> and <code>MONGO_URI</code> in your <code>.env</code>.</span></div>
+              <div class="step"><span class="step-number">3</span><span>Start the bot and try your first command.</span></div>
+            </div>
+          </div>
+          <div class="code-window" aria-label="Getting started commands">
+            <div class="code-window-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span> terminal</div>
+            <pre><span class="prompt">$</span> git clone https://github.com/mwanzia-simon/DISCORD-BOT
+<span class="prompt">$</span> cd DISCORD-BOT
+<span class="prompt">$</span> npm install
+
+<span class="prompt">$</span> <span class="value"># Add BOT_TOKEN and MONGO_URI to .env</span>
+<span class="prompt">$</span> npm start
+
+<span class="value">🌱 Ready when you are. Try !help in Discord.</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="stack-section" aria-label="Technology stack">
+        <div class="shell stack-row">
+          <span class="stack-label">Made with</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">Discord.js</span>
+          <span class="stack-tag">MongoDB</span>
+          <span class="stack-tag">Mongoose</span>
+          <span class="stack-tag">Joi</span>
+          <span class="stack-tag">date-fns</span>
+          <span class="stack-tag">node-cron</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-row">
+        <a class="footer-brand" href="#" aria-label="Neuron home">
+          <img src="assets/favicon.png" alt="">
+          <span>Neuron</span>
+        </a>
+        <span>Built for students, one command at a time.</span>
+        <div class="footer-links">
+          <a href="#commands">Commands</a>
+          <a href="https://github.com/mwanzia-simon/DISCORD-BOT">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
