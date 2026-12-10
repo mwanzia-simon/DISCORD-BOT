@@ -3,40 +3,66 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101a35">
-    <meta name="description" content="Meet Neuron, the Discord study companion that keeps your tasks, assignments, classes, and reminders in one place.">
-    <title>Neuron — Your campus, in sync</title>
+    <meta name="theme-color" content="#050b18">
+    <meta name="description" content="Neuron is your Discord study assistant for tasks, assignments, class schedules, and reminders.">
+    <title>Neuron — Your study life, in sync</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <style>
       :root {
-        color-scheme: light;
-        --ink: #172541;
-        --muted: #64728b;
-        --navy: #101a35;
-        --blue: #387fe0;
-        --blue-light: #eaf3ff;
-        --orange: #ffb84d;
-        --paper: #f7f9fc;
-        --line: #e6ebf2;
-        --white: #fff;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color-scheme: dark;
+        --ink: #f4f7ff;
+        --muted: #9eacc6;
+        --soft: #cad5eb;
+        --blue: #5b9cff;
+        --blue-bright: #79b4ff;
+        --line: rgb(125 170 255 / 20%);
+        --font: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-family: var(--font);
         font-synthesis: none;
         text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 85px;
       }
 
       body {
+        position: relative;
+        min-width: 320px;
+        min-height: 100vh;
         margin: 0;
+        overflow-x: hidden;
         color: var(--ink);
-        background: var(--paper);
-        line-height: 1.6;
+        background:
+          radial-gradient(ellipse at 9% 8%, rgb(33 104 222 / 25%), transparent 31rem),
+          radial-gradient(ellipse at 96% 49%, rgb(18 72 158 / 17%), transparent 35rem),
+          linear-gradient(145deg, #071124 0%, #050b18 47%, #071021 100%);
+        line-height: 1.55;
+      }
+
+      body::before {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        background-image:
+          radial-gradient(1px 1px at 7% 13%, rgb(201 223 255 / 75%) 50%, transparent 100%),
+          radial-gradient(1px 1px at 19% 73%, rgb(201 223 255 / 45%) 50%, transparent 100%),
+          radial-gradient(1px 1px at 39% 31%, rgb(201 223 255 / 55%) 50%, transparent 100%),
+          radial-gradient(1px 1px at 63% 82%, rgb(201 223 255 / 55%) 50%, transparent 100%),
+          radial-gradient(1px 1px at 84% 21%, rgb(201 223 255 / 55%) 50%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 92% 67%, rgb(201 223 255 / 55%) 50%, transparent 100%);
+        background-size: 390px 320px;
+        content: "";
+        opacity: 0.62;
+        pointer-events: none;
       }
 
       a {
@@ -55,107 +81,111 @@
       }
 
       .site-header {
-        position: absolute;
-        z-index: 2;
+        position: sticky;
+        z-index: 5;
         top: 0;
-        right: 0;
-        left: 0;
-        color: var(--white);
+        border-bottom: 1px solid rgb(130 166 221 / 10%);
+        background: rgb(5 11 24 / 76%);
+        backdrop-filter: blur(18px);
       }
 
       .nav {
         display: flex;
-        min-height: 84px;
+        min-height: 72px;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid rgb(255 255 255 / 12%);
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 11px;
-        font-size: 1.12rem;
-        font-weight: 750;
-        letter-spacing: -0.04em;
+        gap: 10px;
+        font-size: 1.08rem;
+        font-weight: 760;
+        letter-spacing: -0.035em;
       }
 
       .brand img {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
+        width: 35px;
+        height: 35px;
+        border: 1px solid rgb(150 196 255 / 28%);
+        border-radius: 11px;
+        box-shadow: 0 0 22px rgb(75 146 255 / 20%);
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 34px;
-        color: #c3cce0;
-        font-size: 0.9rem;
+        gap: 27px;
+        color: #b7c5dd;
+        font-size: 0.84rem;
+        font-weight: 620;
       }
 
-      .nav-links a:hover,
+      .nav-links a:not(.nav-cta):hover,
       .footer-links a:hover {
-        color: var(--white);
+        color: #fff;
       }
 
-      .nav-links .nav-cta {
-        padding: 9px 16px;
-        border: 1px solid rgb(255 255 255 / 30%);
-        border-radius: 9px;
-        color: var(--white);
+      .nav-cta {
+        padding: 8px 14px;
+        border: 1px solid rgb(128 177 255 / 32%);
+        border-radius: 8px;
+        color: #eaf3ff;
+        background: rgb(49 103 184 / 18%);
+        transition: background 150ms ease, border-color 150ms ease;
+      }
+
+      .nav-cta:hover {
+        border-color: rgb(141 190 255 / 70%);
+        background: rgb(49 103 184 / 34%);
       }
 
       .hero {
         position: relative;
         overflow: hidden;
-        padding: 154px 0 96px;
-        color: var(--white);
-        background:
-          radial-gradient(ellipse at 82% 55%, rgb(56 127 224 / 30%), transparent 35%),
-          radial-gradient(ellipse at 9% 100%, rgb(56 127 224 / 17%), transparent 37%),
-          var(--navy);
+        padding: 74px 0 38px;
       }
 
-      .hero::after {
+      .hero::before {
         position: absolute;
-        right: -100px;
-        bottom: -240px;
-        width: 600px;
-        height: 600px;
-        border: 1px solid rgb(255 255 255 / 7%);
+        top: -240px;
+        left: -150px;
+        width: 540px;
+        height: 540px;
         border-radius: 50%;
-        box-shadow: 0 0 0 60px rgb(255 255 255 / 2%), 0 0 0 120px rgb(255 255 255 / 2%);
+        background: radial-gradient(circle, rgb(41 118 255 / 17%), transparent 68%);
         content: "";
         pointer-events: none;
       }
 
-      .hero-grid {
+      .hero-content {
         position: relative;
-        z-index: 1;
         display: grid;
         align-items: center;
-        gap: 72px;
-        grid-template-columns: 1fr 0.88fr;
+        gap: 28px;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
       }
 
       .eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 9px;
-        color: #bfd8ff;
-        font-size: 0.76rem;
-        font-weight: 750;
-        letter-spacing: 0.13em;
+        gap: 8px;
+        margin-bottom: 13px;
+        color: #93c2ff;
+        font-size: 0.7rem;
+        font-weight: 760;
+        letter-spacing: 0.15em;
         text-transform: uppercase;
       }
 
-      .eyebrow-dot {
-        width: 8px;
-        height: 8px;
+      .eyebrow::before {
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
-        background: var(--orange);
-        box-shadow: 0 0 14px rgb(255 184 77 / 70%);
+        background: #64a7ff;
+        box-shadow: 0 0 12px rgb(100 167 255 / 80%);
+        content: "";
       }
 
       h1,
@@ -166,43 +196,44 @@
       }
 
       h1 {
-        max-width: 650px;
-        margin: 20px 0;
-        font-size: clamp(3.1rem, 6vw, 5.3rem);
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(2.6rem, 5.3vw, 4.65rem);
         font-weight: 760;
-        letter-spacing: -0.075em;
-        line-height: 0.99;
+        letter-spacing: -0.065em;
+        line-height: 1.02;
       }
 
       h1 span {
-        color: #78b9ff;
+        color: #83baff;
       }
 
       .hero-copy > p {
-        max-width: 510px;
-        margin-bottom: 30px;
-        color: #bdc8dc;
-        font-size: 1.08rem;
+        max-width: 590px;
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 0.98rem;
       }
 
-      .button-row {
+      .hero-actions {
         display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
       }
 
       .button {
         display: inline-flex;
-        min-height: 48px;
+        min-height: 40px;
         align-items: center;
         justify-content: center;
-        gap: 9px;
-        padding: 0 18px;
+        gap: 8px;
+        padding: 0 15px;
         border: 1px solid transparent;
-        border-radius: 10px;
-        font-size: 0.9rem;
+        border-radius: 8px;
+        font-size: 0.81rem;
         font-weight: 700;
-        transition: transform 160ms ease, background 160ms ease;
+        transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
       }
 
       .button:hover {
@@ -210,674 +241,1059 @@
       }
 
       .button-primary {
-        color: #18243c;
-        background: var(--orange);
+        border-color: rgb(160 205 255 / 44%);
+        color: #071124;
+        background: linear-gradient(120deg, #9bceff, #65a6ff);
+        box-shadow: 0 5px 25px rgb(46 124 240 / 25%);
       }
 
       .button-primary:hover {
-        background: #ffc96f;
+        background: linear-gradient(120deg, #b4dcff, #7cb6ff);
       }
 
       .button-secondary {
-        border-color: rgb(255 255 255 / 22%);
-        color: var(--white);
-        background: rgb(255 255 255 / 5%);
+        border-color: rgb(135 170 224 / 24%);
+        color: #d6e3f7;
+        background: rgb(15 29 54 / 48%);
       }
 
-      .hero-note {
+      .button-secondary:hover {
+        border-color: rgb(135 184 255 / 54%);
+        background: rgb(28 54 93 / 62%);
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-width: 0;
+        min-height: 330px;
+        place-items: center;
+        isolation: isolate;
+      }
+
+      .hero-glow {
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(71 143 255 / 33%), rgb(47 104 202 / 11%) 48%, transparent 72%);
+        filter: blur(2px);
+      }
+
+      .hero-orbit {
+        position: absolute;
+        width: min(100%, 340px);
+        height: 176px;
+        border: 1px solid rgb(121 178 255 / 34%);
+        border-radius: 50%;
+        box-shadow: 0 0 28px rgb(61 130 235 / 10%);
+        transform: rotate(-28deg);
+      }
+
+      .hero-orbit.orbit-two {
+        width: min(86%, 296px);
+        height: 223px;
+        border-color: rgb(121 178 255 / 21%);
+        transform: rotate(34deg);
+      }
+
+      .hero-orbit::after {
+        position: absolute;
+        top: 17%;
+        right: 15%;
+        width: 7px;
+        height: 7px;
+        border: 2px solid #d5e9ff;
+        border-radius: 50%;
+        background: #68aaff;
+        box-shadow: 0 0 14px #68aaff;
+        content: "";
+      }
+
+      .hero-mascot {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: 166px;
+        height: 166px;
+        place-items: center;
+        border: 1px solid rgb(155 199 255 / 44%);
+        border-radius: 40px;
+        background:
+          radial-gradient(circle at 50% 20%, rgb(91 157 255 / 28%), transparent 58%),
+          linear-gradient(145deg, rgb(17 42 79 / 96%), rgb(6 17 36 / 96%));
+        box-shadow:
+          0 0 0 9px rgb(69 133 224 / 6%),
+          0 0 0 22px rgb(69 133 224 / 4%),
+          0 24px 70px rgb(0 0 0 / 40%),
+          0 0 58px rgb(53 125 238 / 30%);
+        animation: mascot-float 5s ease-in-out infinite;
+      }
+
+      .hero-mascot img {
+        width: 143px;
+        height: 143px;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 18px rgb(0 0 0 / 24%));
+      }
+
+      .hero-float {
+        position: absolute;
+        z-index: 2;
         display: flex;
         align-items: center;
         gap: 8px;
-        margin: 22px 0 0;
-        color: #94a3bd;
-        font-size: 0.82rem;
-      }
-
-      .hero-note svg {
-        flex: 0 0 auto;
-        color: #7bc5a1;
-      }
-
-      .chat-card {
-        position: relative;
-        padding: 18px;
-        border: 1px solid rgb(255 255 255 / 13%);
-        border-radius: 18px;
-        background: rgb(255 255 255 / 7%);
-        box-shadow: 0 28px 80px rgb(0 0 0 / 24%);
+        padding: 9px 11px;
+        border: 1px solid rgb(127 175 243 / 30%);
+        border-radius: 9px;
+        color: #dceaff;
+        background: linear-gradient(145deg, rgb(20 41 72 / 94%), rgb(8 20 40 / 95%));
+        box-shadow: 0 12px 28px rgb(0 0 0 / 28%), inset 0 1px 0 rgb(255 255 255 / 5%);
+        font-size: 0.65rem;
         backdrop-filter: blur(12px);
       }
 
-      .chat-top {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 1px 3px 16px;
-        border-bottom: 1px solid rgb(255 255 255 / 10%);
-        color: #c2cce0;
-        font-size: 0.77rem;
+      .hero-float strong {
+        display: block;
+        color: #f2f7ff;
+        font-size: 0.68rem;
       }
 
-      .chat-top span:last-child {
-        margin-left: auto;
-        color: #7bc5a1;
+      .hero-float small {
+        display: block;
+        margin-top: 1px;
+        color: #91a5c4;
+        font-size: 0.57rem;
       }
 
-      .chat-body {
+      .hero-float-icon {
         display: grid;
-        gap: 18px;
-        padding: 20px 2px 6px;
-      }
-
-      .chat-message {
-        display: flex;
-        align-items: flex-start;
-        gap: 11px;
-      }
-
-      .chat-message img {
-        width: 34px;
-        height: 34px;
+        width: 26px;
+        height: 26px;
         flex: 0 0 auto;
-        border-radius: 11px;
-      }
-
-      .chat-message.user img {
-        display: grid;
         place-items: center;
-        color: #d7e3f7;
-        background: #34425e;
-        font-size: 0.71rem;
-        font-weight: 700;
-      }
-
-      .chat-content {
-        min-width: 0;
-      }
-
-      .chat-name {
-        margin-bottom: 4px;
-        color: #9eacc5;
-        font-size: 0.7rem;
-      }
-
-      .chat-name strong {
-        margin-right: 6px;
-        color: #f4f6fb;
-        font-size: 0.78rem;
-      }
-
-      .chat-bubble {
-        display: inline-block;
-        padding: 9px 11px;
-        border: 1px solid rgb(255 255 255 / 8%);
-        border-radius: 4px 11px 11px;
-        color: #e2e8f4;
-        background: rgb(255 255 255 / 7%);
-        font-size: 0.78rem;
-      }
-
-      .chat-bubble code {
-        color: #ffd18a;
-        font-size: 0.76rem;
-      }
-
-      .reply-card {
-        width: min(100%, 300px);
-        padding: 12px;
-        border-left: 3px solid var(--orange);
-        border-radius: 3px 9px 9px 3px;
-        color: #d9e2f2;
-        background: rgb(255 255 255 / 7%);
-        font-size: 0.77rem;
-      }
-
-      .reply-title {
-        margin-bottom: 10px;
-        color: var(--white);
+        border: 1px solid rgb(117 171 247 / 24%);
+        border-radius: 7px;
+        color: #b4d4ff;
+        background: rgb(61 111 183 / 24%);
         font-size: 0.8rem;
-        font-weight: 700;
       }
 
-      .reply-task {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      .hero-float.task {
+        top: 18%;
+        left: -1%;
       }
 
-      .reply-task + .reply-task {
-        margin-top: 7px;
+      .hero-float.reminder {
+        right: -1%;
+        bottom: 17%;
       }
 
-      .task-check {
-        width: 15px;
-        height: 15px;
-        border: 1px solid #6f82a2;
-        border-radius: 5px;
-      }
-
-      .task-check.done {
-        border-color: #61c898;
-        background: #61c898;
-        box-shadow: inset 0 0 0 3px #18394a;
-      }
-
-      .chat-footer {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 17px;
-        padding: 10px 12px;
-        border-radius: 8px;
-        color: #8392ad;
-        background: rgb(0 0 0 / 13%);
-        font-size: 0.72rem;
-      }
-
-      .chat-footer span:last-child {
-        margin-left: auto;
-        color: #b6c4dc;
-      }
-
-      .section {
-        padding: 94px 0;
-      }
-
-      .section-heading {
-        max-width: 620px;
-        margin: 0 auto 42px;
-        text-align: center;
-      }
-
-      .section-kicker {
-        margin-bottom: 12px;
-        color: var(--blue);
-        font-size: 0.74rem;
-        font-weight: 800;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      .section-heading h2 {
-        margin-bottom: 12px;
-        font-size: clamp(2rem, 4vw, 2.85rem);
-        letter-spacing: -0.06em;
-        line-height: 1.1;
-      }
-
-      .section-heading p {
-        margin-bottom: 0;
-        color: var(--muted);
-      }
-
-      .feature-grid {
-        display: grid;
-        gap: 16px;
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .feature-card {
-        min-height: 205px;
-        padding: 22px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--white);
-        transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-      }
-
-      .feature-card:hover {
-        transform: translateY(-4px);
-        border-color: #cbdcf5;
-        box-shadow: 0 14px 35px rgb(22 46 83 / 8%);
-      }
-
-      .feature-icon {
-        display: grid;
-        width: 43px;
-        height: 43px;
-        margin-bottom: 19px;
-        place-items: center;
-        border-radius: 12px;
-        color: #2764bc;
-        background: var(--blue-light);
-      }
-
-      .feature-icon svg {
-        width: 21px;
-        height: 21px;
-      }
-
-      .feature-card:nth-child(2) .feature-icon {
-        color: #a66a0c;
-        background: #fff3dc;
-      }
-
-      .feature-card:nth-child(3) .feature-icon {
-        color: #6552b7;
-        background: #f0edff;
-      }
-
-      .feature-card:nth-child(4) .feature-icon {
-        color: #188063;
-        background: #e5f7f0;
-      }
-
-      .feature-card h3 {
-        margin-bottom: 7px;
-        font-size: 1rem;
-        letter-spacing: -0.025em;
-      }
-
-      .feature-card p {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.84rem;
-      }
-
-      .commands-section {
-        background: #eef3f9;
-      }
-
-      .commands-layout {
-        display: grid;
-        align-items: start;
-        gap: 38px;
-        grid-template-columns: 0.7fr 1.3fr;
-      }
-
-      .commands-intro {
-        position: sticky;
-        top: 24px;
-      }
-
-      .commands-intro h2 {
-        margin: 10px 0 14px;
-        font-size: clamp(2rem, 4vw, 2.8rem);
-        letter-spacing: -0.06em;
-        line-height: 1.08;
-      }
-
-      .commands-intro > p {
-        margin-bottom: 22px;
-        color: var(--muted);
-      }
-
-      .prefix-chip {
+      .hero-online {
+        position: absolute;
+        bottom: 1%;
+        left: 50%;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 11px;
-        border: 1px solid #dfe7f1;
-        border-radius: 8px;
-        color: #53627a;
-        background: var(--white);
-        font-size: 0.78rem;
+        gap: 7px;
+        padding: 6px 10px;
+        transform: translateX(-50%);
+        border: 1px solid rgb(123 169 230 / 20%);
+        border-radius: 999px;
+        color: #adbed7;
+        background: rgb(8 19 38 / 75%);
+        font-size: 0.6rem;
+        white-space: nowrap;
       }
 
-      .prefix-chip code {
-        color: #2764bc;
-        font-weight: 700;
+      .online-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #54d18a;
+        box-shadow: 0 0 9px rgb(84 209 138 / 75%);
       }
 
-      .command-groups {
-        display: grid;
-        gap: 12px;
+      @keyframes mascot-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-7px);
+        }
       }
 
-      .command-group {
-        padding: 19px 21px;
-        border: 1px solid #e1e8f1;
-        border-radius: 13px;
-        background: var(--white);
-      }
-
-      .command-group h3 {
+      .section-label {
         display: flex;
         align-items: center;
         gap: 9px;
-        margin-bottom: 13px;
-        font-size: 0.94rem;
+        margin: 0 0 16px;
+        color: #95a7c3;
+        font-size: 0.69rem;
+        font-weight: 760;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
       }
 
-      .command-group h3 span {
+      .section-label::after {
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(90deg, rgb(114 167 255 / 60%), transparent);
+        content: "";
+      }
+
+      .bento-section {
+        padding: 20px 0 77px;
+      }
+
+      .bento-grid {
+        display: grid;
+        gap: 0 58px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .glass-card {
+        position: relative;
+        min-width: 0;
+        padding: 24px 0 27px;
+        border: 0;
+        border-bottom: 1px solid rgb(125 170 255 / 15%);
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .glass-card:hover {
+        transform: none;
+      }
+
+      .glass-card h2 {
+        margin: 0 0 5px;
+        font-size: 1.08rem;
+        font-weight: 680;
+        letter-spacing: -0.025em;
+      }
+
+      .card-description {
+        max-width: 420px;
+        margin: 0;
+        color: #9eacc6;
+        font-size: 0.76rem;
+        line-height: 1.5;
+      }
+
+      .card-heading {
+        position: relative;
+        z-index: 1;
+      }
+
+      .card-kicker {
+        margin-bottom: 7px;
+        color: #78adf4;
+        font-size: 0.62rem;
+        font-weight: 760;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .tasks-card {
+        min-height: 0;
+      }
+
+      .tasks-board {
+        display: grid;
+        gap: 7px;
+        margin-top: 18px;
+      }
+
+      .task-item {
+        display: grid;
+        align-items: center;
+        gap: 9px;
+        grid-template-columns: 17px minmax(0, 1fr) auto;
+        padding: 8px 0;
+        border-bottom: 1px solid rgb(117 155 209 / 13%);
+        color: #c8d4e8;
+        background: transparent;
+        font-size: 0.69rem;
+      }
+
+      .task-check {
+        display: grid;
+        width: 15px;
+        height: 15px;
+        place-items: center;
+        border: 1px solid rgb(152 181 225 / 54%);
+        border-radius: 4px;
+        color: #071124;
+        font-size: 0.63rem;
+      }
+
+      .task-check.done {
+        border-color: #64b99c;
+        background: #64b99c;
+      }
+
+      .task-item.is-done {
+        color: #8998b0;
+      }
+
+      .task-state {
+        color: #87c6a9;
+        font-size: 0.58rem;
+      }
+
+      .command-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 11px;
+        color: #9eacc6;
+        font-size: 0.64rem;
+      }
+
+      .command-hint code {
+        padding: 3px 6px;
+        border: 1px solid rgb(122 164 228 / 20%);
+        border-radius: 5px;
+        color: #a9ccff;
+        background: rgb(31 56 93 / 42%);
+        font-size: 0.64rem;
+      }
+
+      .schedule-card {
+        min-height: 0;
+      }
+
+      .schedule-list {
+        display: grid;
+        gap: 7px;
+        margin-top: 18px;
+      }
+
+      .schedule-entry {
+        display: grid;
+        gap: 7px;
+        grid-template-columns: 42px minmax(0, 1fr);
+        padding: 8px 0;
+        border-top: 1px solid rgb(121 158 213 / 13%);
+      }
+
+      .schedule-time {
+        color: #88b8f7;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.59rem;
+      }
+
+      .schedule-course {
+        color: #dce6f6;
+        font-size: 0.66rem;
+        font-weight: 620;
+      }
+
+      .schedule-day {
+        display: block;
+        margin-top: 2px;
+        color: #8392aa;
+        font-size: 0.57rem;
+      }
+
+      .schedule-note {
+        margin: 8px 0 0;
+        color: #8392aa;
+        font-size: 0.61rem;
+      }
+
+      .reminders-card {
+        min-height: 220px;
+        overflow: hidden;
+      }
+
+      .reminder-art {
+        position: absolute;
+        right: 3px;
+        bottom: -48px;
+        width: 190px;
+        height: 190px;
+        border: 1px solid rgb(91 153 255 / 36%);
+        border-radius: 50%;
+        background: radial-gradient(circle at center, rgb(48 109 207 / 23%), transparent 58%);
+      }
+
+      .reminder-art::before,
+      .reminder-art::after {
+        position: absolute;
+        inset: 20px;
+        border: 1px solid rgb(91 153 255 / 30%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .reminder-art::after {
+        inset: 44px;
+        border-color: rgb(91 153 255 / 39%);
+      }
+
+      .reminder-center {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 50%;
+        display: grid;
+        width: 49px;
+        height: 49px;
+        place-items: center;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgb(150 193 255 / 42%);
+        border-radius: 50%;
+        background: #11264a;
+        box-shadow: 0 0 25px rgb(61 133 244 / 31%);
+      }
+
+      .reminder-center img {
+        width: 37px;
+        height: 37px;
+        border-radius: 50%;
+      }
+
+      .reminder-node {
+        position: absolute;
+        z-index: 2;
         display: grid;
         width: 27px;
         height: 27px;
         place-items: center;
-        border-radius: 8px;
-        color: #2764bc;
-        background: var(--blue-light);
+        border: 1px solid rgb(139 185 255 / 47%);
+        border-radius: 50%;
+        color: #c5dcff;
+        background: #10254a;
+        box-shadow: 0 0 18px rgb(55 126 237 / 30%);
+        font-size: 0.65rem;
       }
 
-      .command-row {
+      .reminder-node.one {
+        top: 25px;
+        left: 41px;
+      }
+
+      .reminder-node.two {
+        top: 51px;
+        right: 14px;
+      }
+
+      .reminder-node.three {
+        bottom: 20px;
+        left: 26px;
+      }
+
+      .reminder-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 205px;
+      }
+
+      .reminder-chip {
+        display: inline-flex;
+        margin-top: 15px;
+        padding: 5px 8px;
+        border: 1px solid rgb(122 164 228 / 23%);
+        border-radius: 6px;
+        color: #afd0ff;
+        background: rgb(25 49 84 / 61%);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.63rem;
+      }
+
+      .assignments-card {
+        min-height: 0;
+      }
+
+      .deadline-stack {
         display: grid;
-        align-items: baseline;
-        gap: 16px;
-        grid-template-columns: minmax(185px, 0.9fr) 1.1fr;
-        padding: 8px 0;
-        border-top: 1px solid #f0f3f7;
-        font-size: 0.81rem;
+        gap: 7px;
+        margin-top: 17px;
       }
 
-      .command-row code {
-        color: #285d9f;
-        font-size: 0.77rem;
+      .deadline-row {
+        display: grid;
+        align-items: center;
+        gap: 8px;
+        grid-template-columns: 25px minmax(0, 1fr) auto;
+        padding: 8px 0;
+        border-bottom: 1px solid rgb(114 153 211 / 14%);
+        background: transparent;
+      }
+
+      .deadline-icon {
+        display: grid;
+        width: 24px;
+        height: 26px;
+        place-items: center;
+        border-radius: 5px;
+        color: #a8caff;
+        background: rgb(70 119 188 / 26%);
+        font-size: 0.67rem;
+      }
+
+      .deadline-title {
+        color: #dce6f6;
+        font-size: 0.63rem;
+        font-weight: 620;
+      }
+
+      .deadline-sub {
+        display: block;
+        margin-top: 2px;
+        color: #8494ad;
+        font-size: 0.56rem;
+      }
+
+      .deadline-date {
+        color: #85baff;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.56rem;
+      }
+
+      .assignments-foot {
+        margin: 10px 0 0;
+        color: #8797b0;
+        font-size: 0.6rem;
+      }
+
+      .commands-card {
+        min-height: 0;
+      }
+
+      .command-grid {
+        display: grid;
+        gap: 0 13px;
+        grid-template-columns: 1fr;
+        margin-top: 16px;
+      }
+
+      .command-cell {
+        min-width: 0;
+        padding: 7px 0;
+        border-bottom: 1px solid rgb(112 151 207 / 14%);
+        background: transparent;
+      }
+
+      .command-cell code {
+        display: block;
+        overflow-wrap: anywhere;
+        color: #a9ccff;
+        font-size: 0.6rem;
+      }
+
+      .command-cell span {
+        display: block;
+        margin-top: 3px;
+        color: #8494ad;
+        font-size: 0.56rem;
+      }
+
+      .setup-card {
+        min-height: 0;
+      }
+
+      .reference-section {
+        padding: 12px 0 78px;
+      }
+
+      .reference-heading {
+        margin-bottom: 28px;
+      }
+
+      .reference-heading h2 {
+        margin: 0 0 8px;
+        font-size: clamp(1.75rem, 3.5vw, 2.45rem);
+        letter-spacing: -0.05em;
+      }
+
+      .reference-heading p {
+        max-width: 720px;
+        margin: 0;
+        color: #9eacc6;
+        font-size: 0.82rem;
+      }
+
+      .reference-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .reference-group {
+        min-width: 0;
+      }
+
+      .reference-group h3 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 11px;
+        color: #e7f0ff;
+        font-size: 0.94rem;
+        font-weight: 720;
+      }
+
+      .reference-group h3::before {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 9px;
+        border-radius: 50%;
+        background: #68aaff;
+        box-shadow: 0 0 11px rgb(104 170 255 / 62%);
+        content: "";
+      }
+
+      .command-entry {
+        padding: 12px 0 14px;
+        border-top: 1px solid rgb(125 170 255 / 13%);
+      }
+
+      .command-summary {
+        display: flex;
+        align-items: baseline;
+        gap: 13px;
+      }
+
+      .command-summary code {
+        flex: 0 0 auto;
+        color: #b7d4ff;
+        font-size: 0.76rem;
         overflow-wrap: anywhere;
       }
 
-      .command-row span {
-        color: var(--muted);
-      }
-
-      .example-section {
-        padding: 78px 0;
-        color: var(--white);
-        background:
-          radial-gradient(ellipse at 90% 50%, rgb(56 127 224 / 23%), transparent 37%),
-          var(--navy);
-      }
-
-      .example-grid {
-        display: grid;
-        align-items: center;
-        gap: 65px;
-        grid-template-columns: 0.9fr 1.1fr;
-      }
-
-      .example-copy .section-kicker {
-        color: #8dbfff;
-      }
-
-      .example-copy h2 {
-        margin: 8px 0 14px;
-        font-size: clamp(2rem, 4vw, 2.8rem);
-        letter-spacing: -0.06em;
-        line-height: 1.1;
-      }
-
-      .example-copy p {
-        margin-bottom: 0;
-        color: #bac6db;
-      }
-
-      .code-window {
-        overflow: hidden;
-        border: 1px solid rgb(255 255 255 / 13%);
-        border-radius: 13px;
-        background: #0b1429;
-        box-shadow: 0 20px 50px rgb(0 0 0 / 18%);
-      }
-
-      .code-window-top {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        padding: 13px 15px;
-        border-bottom: 1px solid rgb(255 255 255 / 9%);
-        color: #8795ae;
+      .command-summary span {
+        color: #97a8c1;
         font-size: 0.73rem;
       }
 
-      .window-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #ff7b71;
-      }
-
-      .window-dot:nth-child(2) {
-        background: #ffc65e;
-      }
-
-      .window-dot:nth-child(3) {
-        margin-right: 6px;
-        background: #69c98e;
-      }
-
-      .code-window pre {
-        overflow-x: auto;
-        margin: 0;
-        padding: 20px;
-        color: #d3dded;
-        font-size: 0.82rem;
-        line-height: 1.9;
-      }
-
-      .code-window .prompt {
-        color: #78b9ff;
-      }
-
-      .code-window .value {
-        color: #ffd18a;
-      }
-
-      .steps {
+      .command-example {
         display: grid;
-        gap: 12px;
-        margin-top: 26px;
+        align-items: center;
+        gap: 14px;
+        grid-template-columns: 67px minmax(0, 1fr) auto;
+        margin-top: 8px;
+        padding: 7px 9px;
+        border-left: 2px solid rgb(91 156 255 / 42%);
+        background: linear-gradient(90deg, rgb(18 36 65 / 58%), rgb(18 36 65 / 13%));
       }
 
-      .step {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        color: #c5d0e2;
-        font-size: 0.84rem;
+      .example-label {
+        color: #7f91ad;
+        font-size: 0.62rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
       }
 
-      .step-number {
-        display: grid;
-        width: 25px;
-        height: 25px;
-        flex: 0 0 auto;
-        place-items: center;
-        border: 1px solid rgb(255 255 255 / 16%);
-        border-radius: 8px;
-        color: #ffd18a;
-        font-size: 0.73rem;
-        font-weight: 700;
+      .command-example code {
+        min-width: 0;
+        color: #d3e4ff;
+        font-size: 0.72rem;
+        overflow-wrap: anywhere;
       }
 
-      .stack-section {
-        padding: 62px 0;
-        border-bottom: 1px solid var(--line);
-        background: var(--white);
-      }
-
-      .stack-row {
-        display: flex;
-        flex-wrap: wrap;
+      .copy-button {
+        display: inline-flex;
+        min-width: 70px;
+        min-height: 29px;
         align-items: center;
         justify-content: center;
+        gap: 6px;
+        padding: 0 9px;
+        border: 1px solid rgb(122 173 245 / 27%);
+        border-radius: 6px;
+        color: #b9d6ff;
+        background: rgb(31 62 105 / 40%);
+        font: inherit;
+        font-size: 0.65rem;
+        font-weight: 650;
+        cursor: pointer;
+        transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+      }
+
+      .copy-button:hover {
+        border-color: rgb(148 194 255 / 65%);
+        color: #fff;
+        background: rgb(50 95 158 / 55%);
+      }
+
+      .copy-button:focus-visible {
+        outline: 2px solid #90beff;
+        outline-offset: 3px;
+      }
+
+      .copy-button.copied {
+        border-color: rgb(103 203 151 / 50%);
+        color: #a8edc2;
+        background: rgb(35 108 70 / 25%);
+      }
+
+      .copy-button.failed {
+        border-color: rgb(245 127 127 / 55%);
+        color: #ffc0c0;
+        background: rgb(112 41 41 / 24%);
+      }
+
+      .copy-status {
+        min-height: 1.4em;
+        margin-top: 8px !important;
+        color: #8497b5 !important;
+        font-size: 0.68rem !important;
+      }
+
+      .invite-section {
+        padding: 12px 0 88px;
+      }
+
+      .invite-panel {
+        display: grid;
+        gap: 42px;
+        grid-template-columns: 0.9fr 1.1fr;
+        padding: 0;
+      }
+
+      .invite-copy h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.75rem, 3vw, 2.45rem);
+        letter-spacing: -0.05em;
+        line-height: 1.08;
+      }
+
+      .invite-copy p {
+        max-width: 370px;
+        margin: 0;
+        color: #9eacc6;
+        font-size: 0.82rem;
+      }
+
+      .invite-button {
+        margin-top: 19px;
+      }
+
+      .invite-permission {
+        margin: 9px 0 0 !important;
+        color: #7f91ad !important;
+        font-size: 0.67rem !important;
+      }
+
+      .invite-steps {
+        display: grid;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: invite-step;
+      }
+
+      .invite-steps li {
+        position: relative;
+        display: grid;
         gap: 12px;
+        grid-template-columns: 30px minmax(0, 1fr);
+        padding: 0 0 15px;
+        counter-increment: invite-step;
       }
 
-      .stack-label {
-        margin-right: 8px;
-        color: var(--muted);
-        font-size: 0.8rem;
-        font-weight: 650;
+      .invite-steps li + li {
+        padding-top: 14px;
+        border-top: 1px solid rgb(125 170 255 / 13%);
       }
 
-      .stack-tag {
-        padding: 7px 12px;
-        border: 1px solid var(--line);
+      .invite-steps li::before {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border: 1px solid rgb(122 173 245 / 31%);
         border-radius: 8px;
-        color: #48566e;
-        background: #fbfcfe;
-        font-size: 0.76rem;
-        font-weight: 650;
+        color: #b9d6ff;
+        background: rgb(43 85 146 / 26%);
+        content: counter(invite-step, decimal-leading-zero);
+        font-size: 0.64rem;
+        font-weight: 750;
+      }
+
+      .invite-steps h3 {
+        margin: 1px 0 3px;
+        color: #e6efff;
+        font-size: 0.78rem;
+      }
+
+      .invite-steps p {
+        margin: 0;
+        color: #98a8c1;
+        font-size: 0.69rem;
       }
 
       footer {
-        padding: 25px 0;
-        color: #aeb9ce;
-        background: var(--navy);
-        font-size: 0.79rem;
+        border-top: 1px solid rgb(130 166 221 / 11%);
+        background: rgb(4 9 19 / 55%);
       }
 
       .footer-row {
         display: flex;
+        min-height: 68px;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        gap: 16px;
+        color: #8696af;
+        font-size: 0.7rem;
       }
 
       .footer-brand {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: var(--white);
-        font-weight: 700;
+        color: #e5eeff;
+        font-size: 0.8rem;
+        font-weight: 740;
       }
 
       .footer-brand img {
         width: 25px;
         height: 25px;
-        border-radius: 7px;
+        border: 1px solid rgb(150 196 255 / 25%);
+        border-radius: 8px;
       }
 
       .footer-links {
         display: flex;
-        gap: 20px;
+        gap: 16px;
+      }
+
+      .footer-links a {
+        color: #a4b4cd;
       }
 
       @media (max-width: 900px) {
-        .hero-grid {
-          gap: 46px;
-          grid-template-columns: 1fr 0.9fr;
+        .hero-content {
+          gap: 20px;
+          grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
         }
 
-        .feature-grid {
-          grid-template-columns: repeat(2, 1fr);
+        .hero-art {
+          min-height: 300px;
         }
 
-        .commands-layout {
-          gap: 24px;
-          grid-template-columns: 0.75fr 1.25fr;
+        .hero-mascot {
+          width: 145px;
+          height: 145px;
+          border-radius: 35px;
         }
 
-        .command-row {
-          gap: 8px;
+        .hero-mascot img {
+          width: 126px;
+          height: 126px;
+        }
+
+        .hero-content {
+          align-items: center;
+        }
+
+        .bento-grid {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+
+        .tasks-card,
+        .reminders-card,
+        .assignments-card,
+        .commands-card {
+          grid-column: span 3;
+        }
+
+        .schedule-card,
+        .setup-card {
+          grid-column: span 3;
+        }
+
+      }
+
+      @media (max-width: 760px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-art {
+          min-height: 285px;
+          margin-top: 4px;
+        }
+
+        .invite-panel {
+          gap: 26px;
           grid-template-columns: 1fr;
         }
       }
 
-      @media (max-width: 680px) {
+      @media (max-width: 620px) {
         .shell {
-          width: min(100% - 36px, 520px);
+          width: min(100% - 32px, 480px);
         }
 
         .nav {
-          min-height: 72px;
+          min-height: 64px;
         }
 
         .nav-links {
-          gap: 16px;
-          font-size: 0.8rem;
+          gap: 13px;
+          font-size: 0.73rem;
         }
 
         .nav-links a:first-child {
           display: none;
         }
 
-        .nav-links .nav-cta {
+        .nav-cta {
           padding: 7px 10px;
         }
 
         .hero {
-          padding: 126px 0 68px;
-        }
-
-        .hero-grid,
-        .example-grid,
-        .commands-layout {
-          grid-template-columns: 1fr;
-        }
-
-        .hero-grid {
-          gap: 42px;
+          padding: 53px 0 24px;
         }
 
         h1 {
-          font-size: clamp(3rem, 14vw, 4.2rem);
+          font-size: clamp(2.45rem, 12vw, 3.7rem);
         }
 
-        .section {
-          padding: 68px 0;
+        .hero-copy > p {
+          font-size: 0.88rem;
         }
 
-        .section-heading {
-          margin-bottom: 30px;
-          text-align: left;
+        .hero-actions {
+          align-items: stretch;
+          flex-direction: column;
         }
 
-        .feature-grid {
-          gap: 11px;
+        .hero-actions .button {
+          width: 100%;
         }
 
-        .feature-card {
+        .hero-art {
+          min-height: 260px;
+        }
+
+        .hero-glow {
+          width: 190px;
+          height: 190px;
+        }
+
+        .hero-orbit {
+          width: min(100%, 290px);
+          height: 145px;
+        }
+
+        .hero-orbit.orbit-two {
+          width: min(84%, 250px);
+          height: 185px;
+        }
+
+        .hero-mascot {
+          width: 128px;
+          height: 128px;
+          border-radius: 31px;
+        }
+
+        .hero-mascot img {
+          width: 112px;
+          height: 112px;
+        }
+
+        .hero-float {
+          padding: 7px 8px;
+          font-size: 0.6rem;
+        }
+
+        .hero-float.task {
+          top: 13%;
+          left: 0;
+        }
+
+        .hero-float.reminder {
+          right: 0;
+          bottom: 17%;
+        }
+
+        .hero-online {
+          bottom: 0;
+        }
+
+        .bento-section {
+          padding: 15px 0 52px;
+        }
+
+        .bento-grid {
+          gap: 9px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .glass-card {
+          padding: 20px 0 23px;
+          border-radius: 0;
+        }
+
+        .tasks-card,
+        .schedule-card,
+        .reminders-card,
+        .assignments-card,
+        .commands-card,
+        .setup-card {
           min-height: 0;
-          padding: 17px;
+          grid-column: span 2;
         }
 
-        .feature-card h3 {
-          font-size: 0.92rem;
+        .section-label {
+          margin-bottom: 11px;
         }
 
-        .feature-card p {
-          font-size: 0.78rem;
+        .reference-section {
+          padding-bottom: 50px;
         }
 
-        .feature-icon {
-          margin-bottom: 13px;
+        .reference-heading {
+          margin-bottom: 20px;
         }
 
-        .commands-intro {
-          position: static;
+        .reference-grid {
+          gap: 24px;
         }
 
-        .command-row {
-          grid-template-columns: minmax(160px, 0.9fr) 1.1fr;
+        .command-summary {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 3px;
         }
 
-        .example-section {
-          padding: 66px 0;
+        .command-example {
+          gap: 6px 9px;
+          grid-template-columns: minmax(0, 1fr) auto;
         }
 
-        .example-grid {
-          gap: 30px;
+        .example-label {
+          grid-column: 1 / -1;
+        }
+
+        .command-example code {
+          grid-column: 1;
+        }
+
+        .copy-button {
+          grid-column: 2;
+          grid-row: 2;
+        }
+
+        .invite-panel {
+          gap: 22px;
         }
 
         .footer-row {
           align-items: flex-start;
+          justify-content: center;
           flex-direction: column;
-        }
-      }
-
-      @media (max-width: 390px) {
-        .shell {
-          width: calc(100% - 28px);
-        }
-
-        .nav-links {
-          gap: 11px;
-        }
-
-        .nav-links a:nth-child(2) {
-          display: none;
-        }
-
-        .feature-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .command-row {
-          grid-template-columns: 1fr;
-        }
-
-        .footer-links {
-          gap: 13px;
+          padding: 13px 0;
         }
       }
 
@@ -899,165 +1315,231 @@
           <span>neuron</span>
         </a>
         <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#commands">Commands</a>
-          <a href="#getting-started" class="nav-cta">Get started <span aria-hidden="true">↗</span></a>
+          <a href="#features">What it does</a>
+          <a href="#commands">Examples</a>
+          <a class="nav-cta" href="https://discord.com/oauth2/authorize?client_id=1550502219781116055&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite Neuron <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
 
     <main>
       <section class="hero">
-        <div class="shell hero-grid">
+        <div class="shell hero-content">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> Your student life, in sync</div>
-            <h1>Make room for <span>what matters.</span></h1>
-            <p>Meet the Discord study companion that keeps your tasks, deadlines, classes, and reminders right where your community already is.</p>
-            <div class="button-row">
-              <a class="button button-primary" href="#commands">Explore commands <span aria-hidden="true">↓</span></a>
-              <a class="button button-secondary" href="https://github.com/mwanzia-simon/DISCORD-BOT">View on GitHub <span aria-hidden="true">↗</span></a>
+            <div class="eyebrow">A little more focus, right in Discord</div>
+            <h1>Your study life,<br><span>in sync.</span></h1>
+            <p>Tasks, deadlines, class schedules, and reminders — all a quick command away in the server where your study group already meets.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://discord.com/oauth2/authorize?client_id=1550502219781116055&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite Neuron <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="#commands">See command examples <span aria-hidden="true">↓</span></a>
             </div>
-            <p class="hero-note">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.2 2.8 2.7 6.2-6.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Simple commands. Persistent data. Less to keep in your head.
-            </p>
           </div>
-
-          <div class="chat-card" aria-label="Example of Neuron responding to a Discord command">
-            <div class="chat-top"><span>●</span><span>#</span><span>study-room</span><span>● online</span></div>
-            <div class="chat-body">
-              <div class="chat-message user">
-                <img src="assets/favicon.png" alt="">
-                <div class="chat-content">
-                  <div class="chat-name"><strong>You</strong> just now</div>
-                  <div class="chat-bubble"><code>!tasks</code></div>
-                </div>
-              </div>
-              <div class="chat-message">
-                <img src="assets/favicon.png" alt="Neuron">
-                <div class="chat-content">
-                  <div class="chat-name"><strong>Neuron</strong> APP · just now</div>
-                  <div class="reply-card">
-                    <div class="reply-title">📚 Your Tasks</div>
-                    <div class="reply-task"><span class="task-check"></span> Review lecture notes</div>
-                    <div class="reply-task"><span class="task-check done"></span> Finish OOP assignment</div>
-                    <div class="reply-task"><span class="task-check"></span> Prepare for database lab</div>
-                  </div>
-                </div>
-              </div>
+          <div class="hero-art" role="img" aria-label="Neuron robot mascot surrounded by task and reminder cards">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-orbit" aria-hidden="true"></div>
+            <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+            <div class="hero-mascot"><img src="assets/favicon.png" alt=""></div>
+            <div class="hero-float task">
+              <span class="hero-float-icon" aria-hidden="true">✓</span>
+              <span><strong>Task list</strong><small>One step at a time</small></span>
             </div>
-            <div class="chat-footer"><span>＋</span><span>Message #study-room</span><span>↗</span></div>
+            <div class="hero-float reminder">
+              <span class="hero-float-icon" aria-hidden="true">◷</span>
+              <span><strong>Reminder set</strong><small>30m · Study OOP</small></span>
+            </div>
+            <div class="hero-online"><span class="online-dot" aria-hidden="true"></span> Neuron’s ready in Discord</div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="features">
+      <section class="bento-section" id="features" aria-label="Neuron features">
         <div class="shell">
-          <div class="section-heading">
-            <div class="section-kicker">A little more headspace</div>
-            <h2>Your academic life, organized.</h2>
-            <p>Everything you need to stay on top of the semester, without switching apps.</p>
-          </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M3 9v10a2 2 0 0 0 2 2M10 10h7M10 14h7M10 18h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-              <h3>Tasks that get done</h3>
-              <p>Add, review, complete, and remove tasks. Your list stays saved in MongoDB.</p>
+          <p class="section-label">Everything in its place</p>
+          <div class="bento-grid">
+            <article class="glass-card tasks-card">
+              <div class="card-heading">
+                <div class="card-kicker">Tasks / Stay in motion</div>
+                <h2>Small steps add up.</h2>
+                <p class="card-description">Keep the next thing you need to do close at hand.</p>
+              </div>
+              <div class="tasks-board" aria-label="Sample task list">
+                <div class="task-item"><span class="task-check"></span><span>Review lecture notes</span><span class="task-state">up next</span></div>
+                <div class="task-item is-done"><span class="task-check done">✓</span><span>Finish OOP assignment</span><span class="task-state">done</span></div>
+                <div class="task-item"><span class="task-check"></span><span>Prep for database lab</span><span></span></div>
+              </div>
+              <div class="command-hint">Add one whenever <code>!addtask &lt;task&gt;</code></div>
             </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-              <h3>Deadlines in view</h3>
-              <p>Keep assignments together and check how much time is left before they're due.</p>
+
+            <article class="glass-card schedule-card">
+              <div class="card-heading">
+                <div class="card-kicker">Class schedule</div>
+                <h2>See what’s next.</h2>
+                <p class="card-description">Your week, today, or the next class.</p>
+              </div>
+              <div class="schedule-list" aria-label="Example weekly schedule">
+                <div class="schedule-entry"><span class="schedule-time">10:00</span><span class="schedule-course">Database Systems<span class="schedule-day">Monday · Room B204</span></span></div>
+                <div class="schedule-entry"><span class="schedule-time">13:00</span><span class="schedule-course">Design Studio<span class="schedule-day">Tuesday · Weekly</span></span></div>
+                <div class="schedule-entry"><span class="schedule-time">09:00</span><span class="schedule-course">Project Lab<span class="schedule-day">Thursday · Weekly</span></span></div>
+              </div>
+              <p class="schedule-note">Your actual schedule is saved to your account.</p>
             </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3M14 14h3M8 17h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-              <h3>A schedule that sticks</h3>
-              <p>See your week, check today's classes, or find your next class and countdown.</p>
+
+            <article class="glass-card reminders-card">
+              <div class="reminder-art" aria-hidden="true">
+                <div class="reminder-center"><img src="assets/favicon.png" alt=""></div>
+                <span class="reminder-node one">✦</span>
+                <span class="reminder-node two">◷</span>
+                <span class="reminder-node three">↗</span>
+              </div>
+              <div class="reminder-copy">
+                <div class="card-kicker">Reminders / On time</div>
+                <h2>A nudge when you need it.</h2>
+                <p class="card-description">Set it once. Neuron will send you a Discord DM when it’s due.</p>
+                <span class="reminder-chip">!remind 30m Study OOP</span>
+              </div>
             </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <h3>Reminders, right on time</h3>
-              <p>Set a reminder in minutes, hours, or days. Neuron sends you a Discord DM.</p>
+
+            <article class="glass-card assignments-card">
+              <div class="card-heading">
+                <div class="card-kicker">Assignments / Due dates</div>
+                <h2>Keep deadlines in view.</h2>
+                <p class="card-description">See what’s coming and check the time you have left.</p>
+              </div>
+              <div class="deadline-stack" aria-label="Example assignment entries">
+                <div class="deadline-row"><span class="deadline-icon">▤</span><span class="deadline-title">Database project<span class="deadline-sub">Assignment · due date saved</span></span><span class="deadline-date">DUE</span></div>
+                <div class="deadline-row"><span class="deadline-icon">✎</span><span class="deadline-title">Research paper<span class="deadline-sub">Assignment · due date saved</span></span><span class="deadline-date">DUE</span></div>
+              </div>
+              <p class="assignments-foot">Try <code>!deadline &lt;number&gt;</code> for a countdown.</p>
+            </article>
+
+            <article class="glass-card commands-card">
+              <div class="card-heading">
+                <div class="card-kicker">Command line / No setup menus</div>
+                <h2>Just type what you need.</h2>
+                <p class="card-description">Neuron keeps the useful stuff one message away.</p>
+              </div>
+              <div class="command-grid" aria-label="Popular Neuron commands">
+                <div class="command-cell"><code>!tasks</code><span>See your list</span></div>
+                <div class="command-cell"><code>!assignments</code><span>Check due work</span></div>
+                <div class="command-cell"><code>!today</code><span>Today's classes</span></div>
+                <div class="command-cell"><code>!nextclass</code><span>Find what’s next</span></div>
+              </div>
+            </article>
+
+            <article class="glass-card setup-card">
+              <div class="card-heading">
+                <div class="card-kicker">Getting started / Add to Discord</div>
+                <h2>Bring Neuron to your server.</h2>
+                <p class="card-description">Choose a server you manage, authorize Neuron, then try your first command.</p>
+              </div>
+              <a class="button button-primary invite-button" href="https://discord.com/oauth2/authorize?client_id=1550502219781116055&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Add Neuron to Discord <span aria-hidden="true">↗</span></a>
+              <div class="command-hint"><a href="#invite-steps">See the four invite steps <span aria-hidden="true">↓</span></a></div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section commands-section" id="commands">
-        <div class="shell commands-layout">
-          <div class="commands-intro">
-            <div class="section-kicker">The command reference</div>
-            <h2>One prefix.<br>Plenty of progress.</h2>
-            <p>Use Neuron in your Discord server with a few easy-to-remember commands.</p>
-            <span class="prefix-chip">Command prefix <code>!</code></span>
+      <section class="reference-section" id="commands">
+        <div class="shell">
+          <div class="reference-heading">
+            <div class="section-label">Command examples</div>
+            <h2>Every command, with an example.</h2>
+            <p>Every example below is ready to copy into a Discord channel where Neuron is available. Replace the sample text or number with your own.</p>
+            <p class="copy-status" id="copy-status" aria-live="polite">Use a Copy button to copy an example.</p>
           </div>
-          <div class="command-groups">
-            <article class="command-group">
-              <h3><span aria-hidden="true">✓</span> Tasks</h3>
-              <div class="command-row"><code>!addtask &lt;task&gt;</code><span>Add a new task</span></div>
-              <div class="command-row"><code>!tasks</code><span>View your tasks</span></div>
-              <div class="command-row"><code>!done &lt;number&gt;</code><span>Mark a task as complete</span></div>
-              <div class="command-row"><code>!delete &lt;number&gt;</code><span>Delete a task</span></div>
+          <div class="reference-grid">
+            <article class="reference-group">
+              <h3>General</h3>
+              <div class="command-entry">
+                <div class="command-summary"><code>!help</code><span>Show all available commands.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!help</code><button class="copy-button" type="button" data-copy="!help" aria-label="Copy !help example">Copy</button></div>
+              </div>
             </article>
-            <article class="command-group">
-              <h3><span aria-hidden="true">▤</span> Assignments</h3>
-              <div class="command-row"><code>!addassignment &lt;title&gt; &lt;date&gt;</code><span>Add an assignment and due date</span></div>
-              <div class="command-row"><code>!assignments</code><span>View your assignments</span></div>
-              <div class="command-row"><code>!deadline &lt;number&gt;</code><span>Check time remaining</span></div>
+            <article class="reference-group">
+              <h3>Tasks</h3>
+              <div class="command-entry">
+                <div class="command-summary"><code>!addtask &lt;task&gt;</code><span>Add a new task to your list.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!addtask Finish OOP assignment</code><button class="copy-button" type="button" data-copy="!addtask Finish OOP assignment" aria-label="Copy add task example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!tasks</code><span>View your tasks.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!tasks</code><button class="copy-button" type="button" data-copy="!tasks" aria-label="Copy tasks example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!done &lt;number&gt;</code><span>Mark a task as complete using its list number.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!done 1</code><button class="copy-button" type="button" data-copy="!done 1" aria-label="Copy complete task example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!delete &lt;number&gt;</code><span>Delete a task by its list number.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!delete 2</code><button class="copy-button" type="button" data-copy="!delete 2" aria-label="Copy delete task example">Copy</button></div>
+              </div>
             </article>
-            <article class="command-group">
-              <h3><span aria-hidden="true">▦</span> Class schedule</h3>
-              <div class="command-row"><code>!addclass &lt;details&gt;</code><span>Add a class to your week</span></div>
-              <div class="command-row"><code>!schedule</code><span>View your weekly schedule</span></div>
-              <div class="command-row"><code>!today</code><span>See today's classes</span></div>
-              <div class="command-row"><code>!nextclass</code><span>Find your next class</span></div>
+            <article class="reference-group">
+              <h3>Assignments</h3>
+              <div class="command-entry">
+                <div class="command-summary"><code>!addassignment &lt;title&gt; &lt;date&gt;</code><span>Add an assignment with its due date.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!addassignment Finish database project 2026-09-25</code><button class="copy-button" type="button" data-copy="!addassignment Finish database project 2026-09-25" aria-label="Copy add assignment example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!assignments</code><span>View your assignments.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!assignments</code><button class="copy-button" type="button" data-copy="!assignments" aria-label="Copy assignments example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!deadline &lt;number&gt;</code><span>Check the time remaining for an assignment.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!deadline 1</code><button class="copy-button" type="button" data-copy="!deadline 1" aria-label="Copy deadline example">Copy</button></div>
+              </div>
             </article>
-            <article class="command-group">
-              <h3><span aria-hidden="true">◷</span> Reminders &amp; help</h3>
-              <div class="command-row"><code>!remind &lt;time&gt; &lt;message&gt;</code><span>Set a timed reminder</span></div>
-              <div class="command-row"><code>!reminders</code><span>View active reminders</span></div>
-              <div class="command-row"><code>!help</code><span>Show available commands</span></div>
+            <article class="reference-group">
+              <h3>Class schedule</h3>
+              <div class="command-entry">
+                <div class="command-summary"><code>!addclass &lt;details&gt;</code><span>Add a course, day, start time, end time, and room, separated by vertical bars.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!addclass Database Systems | Monday | 10:00 | 12:00 | Room B204</code><button class="copy-button" type="button" data-copy="!addclass Database Systems | Monday | 10:00 | 12:00 | Room B204" aria-label="Copy add class example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!schedule</code><span>View your weekly schedule.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!schedule</code><button class="copy-button" type="button" data-copy="!schedule" aria-label="Copy schedule example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!today</code><span>View today's classes.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!today</code><button class="copy-button" type="button" data-copy="!today" aria-label="Copy today's classes example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!nextclass</code><span>Find your next upcoming class.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!nextclass</code><button class="copy-button" type="button" data-copy="!nextclass" aria-label="Copy next class example">Copy</button></div>
+              </div>
+            </article>
+            <article class="reference-group">
+              <h3>Reminders</h3>
+              <div class="command-entry">
+                <div class="command-summary"><code>!remind &lt;time&gt; &lt;message&gt;</code><span>Set a reminder using minutes (m), hours (h), or days (d).</span></div>
+                <div class="command-example"><span class="example-label">30 minutes</span><code>!remind 30m Study OOP</code><button class="copy-button" type="button" data-copy="!remind 30m Study OOP" aria-label="Copy 30 minute reminder example">Copy</button></div>
+                <div class="command-example"><span class="example-label">2 hours</span><code>!remind 2h Finish database assignment</code><button class="copy-button" type="button" data-copy="!remind 2h Finish database assignment" aria-label="Copy 2 hour reminder example">Copy</button></div>
+                <div class="command-example"><span class="example-label">1 day</span><code>!remind 1d Submit project</code><button class="copy-button" type="button" data-copy="!remind 1d Submit project" aria-label="Copy 1 day reminder example">Copy</button></div>
+              </div>
+              <div class="command-entry">
+                <div class="command-summary"><code>!reminders</code><span>View your active reminders.</span></div>
+                <div class="command-example"><span class="example-label">Try in Discord</span><code>!reminders</code><button class="copy-button" type="button" data-copy="!reminders" aria-label="Copy reminders example">Copy</button></div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="example-section" id="getting-started">
-        <div class="shell example-grid">
-          <div class="example-copy">
-            <div class="section-kicker">Up and running</div>
-            <h2>Get back to your studies. Neuron's got the details.</h2>
-            <p>Set up the bot from the project source, connect your Discord bot and MongoDB, and keep your server's study plans moving.</p>
-            <div class="steps">
-              <div class="step"><span class="step-number">1</span><span>Install the project dependencies.</span></div>
-              <div class="step"><span class="step-number">2</span><span>Configure <code>BOT_TOKEN</code> and <code>MONGO_URI</code> in your <code>.env</code>.</span></div>
-              <div class="step"><span class="step-number">3</span><span>Start the bot and try your first command.</span></div>
-            </div>
+      <section class="invite-section" id="getting-started">
+        <div class="shell invite-panel">
+          <div class="invite-copy">
+            <div class="section-label">Add Neuron to Discord</div>
+            <h2>Ready to get organized?</h2>
+            <p>Invite Neuron to a server you manage, then use the commands above in one of its text channels.</p>
+            <a class="button button-primary invite-button" href="https://discord.com/oauth2/authorize?client_id=1550502219781116055&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite Neuron to your server <span aria-hidden="true">↗</span></a>
+            <p class="invite-permission">You’ll need permission to manage the server you select.</p>
           </div>
-          <div class="code-window" aria-label="Getting started commands">
-            <div class="code-window-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span> terminal</div>
-            <pre><span class="prompt">$</span> git clone https://github.com/mwanzia-simon/DISCORD-BOT
-<span class="prompt">$</span> cd DISCORD-BOT
-<span class="prompt">$</span> npm install
-
-<span class="prompt">$</span> <span class="value"># Add BOT_TOKEN and MONGO_URI to .env</span>
-<span class="prompt">$</span> npm start
-
-<span class="value">🌱 Ready when you are. Try !help in Discord.</span></pre>
-          </div>
-        </div>
-      </section>
-
-      <section class="stack-section" aria-label="Technology stack">
-        <div class="shell stack-row">
-          <span class="stack-label">Made with</span>
-          <span class="stack-tag">Node.js</span>
-          <span class="stack-tag">Discord.js</span>
-          <span class="stack-tag">MongoDB</span>
-          <span class="stack-tag">Mongoose</span>
-          <span class="stack-tag">Joi</span>
-          <span class="stack-tag">date-fns</span>
-          <span class="stack-tag">node-cron</span>
+          <ol class="invite-steps" id="invite-steps">
+            <li><div><h3>Open the invite</h3><p>Select “Invite Neuron” to open Discord’s authorization page.</p></div></li>
+            <li><div><h3>Choose your server</h3><p>Pick the server where you have permission to manage it.</p></div></li>
+            <li><div><h3>Review and authorize</h3><p>Check Discord’s access prompt, then select Authorize. Complete verification if asked.</p></div></li>
+            <li><div><h3>Say hello to Neuron</h3><p>Return to your server and type <code>!help</code> in a text channel.</p></div></li>
+          </ol>
         </div>
       </section>
     </main>
@@ -1071,9 +1553,42 @@
         <span>Built for students, one command at a time.</span>
         <div class="footer-links">
           <a href="#commands">Commands</a>
+          <a href="https://discord.com/oauth2/authorize?client_id=1550502219781116055&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
           <a href="https://github.com/mwanzia-simon/DISCORD-BOT">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </footer>
+    <script>
+      const copyStatus = document.querySelector("#copy-status");
+
+      document.querySelectorAll(".copy-button").forEach((button) => {
+        const defaultLabel = button.textContent;
+        const defaultAriaLabel = button.getAttribute("aria-label");
+
+        button.addEventListener("click", async () => {
+          const command = button.dataset.copy;
+
+          try {
+            await navigator.clipboard.writeText(command);
+            button.classList.add("copied");
+            button.textContent = "Copied";
+            button.setAttribute("aria-label", `Copied ${command} to clipboard`);
+            copyStatus.textContent = `Copied "${command}" to your clipboard.`;
+          } catch (error) {
+            console.error("Could not copy the command example.", error);
+            button.classList.add("failed");
+            button.textContent = "Copy failed";
+            button.setAttribute("aria-label", `Could not copy ${command}`);
+            copyStatus.textContent = "Clipboard access failed. Select the command text to copy it manually.";
+          }
+
+          window.setTimeout(() => {
+            button.classList.remove("copied", "failed");
+            button.textContent = defaultLabel;
+            button.setAttribute("aria-label", defaultAriaLabel);
+          }, 1800);
+        });
+      });
+    </script>
   </body>
 </html>
