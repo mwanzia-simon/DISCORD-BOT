@@ -122,14 +122,16 @@ client.on("messageCreate", (message) => {
   }
 });
 
-await connectDB();
-
 const PORT = process.env.PORT || 3000;
 
 const server = createPublicServer();
 
 server.listen(PORT, () => {
   console.log(`🌐 HTTP server running on port ${PORT}`);
+});
+
+connectDB().catch((error) => {
+  console.error("❌ MongoDB connection failed:", error);
 });
 
 client

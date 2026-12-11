@@ -196,16 +196,22 @@ PORT=3000
 
 `PORT` is optional and defaults to `3000`.
 
-### 4. Start the bot
+### 4. Start the backend
 
 ```bash
-node src/server.js
+npm start
 ```
 
-If everything is configured correctly, you should see something similar to:
+The backend serves the page from `public/` and starts the Discord bot in the same
+process. It starts both without waiting for MongoDB; database connection errors
+are reported in the console.
+
+With the required environment variables configured, you should see messages
+similar to:
 
 ```text
-MongoDB connected successfully
+🌐 HTTP server running on port 3000
+✅ Database connected successfully!
 ✅ Logged in as Neuron
 ⏰ Reminder scheduler started.
 ```
