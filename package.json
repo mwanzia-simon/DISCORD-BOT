@@ -1,7 +1,7 @@
 {
-  "name": "discord-bot",
+  "name": "Neuron",
   "version": "1.0.0",
-  "description": "A simple Discord bot project created while exploring how to build and work with Discord bots.",
+  "description": "Neuron is a Discord-based student productivity bot designed to help university students manage their everyday academic tasks directly from Discord.",
   "homepage": "https://github.com/mwanzia-simon/DISCORD-BOT#readme",
   "bugs": {
     "url": "https://github.com/mwanzia-simon/DISCORD-BOT/issues"

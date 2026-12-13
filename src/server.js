@@ -1,6 +1,5 @@
 import "dotenv/config";
 import { Client, GatewayIntentBits } from "discord.js";
-import { createPublicServer } from "./public.server.js";
 import { startReminderScheduler } from "./services/reminder.scheduler.js";
 import {
   handleAddTask,
@@ -141,14 +140,6 @@ client.on("messageCreate", (message) => {
   if (message.content === "!ask" || message.content.startsWith("!ask ")) {
     handleAsk(message);
   }
-});
-
-const PORT = process.env.PORT || 3000;
-
-const server = createPublicServer();
-
-server.listen(PORT, () => {
-  console.log(`🌐 HTTP server running on port ${PORT}`);
 });
 
 connectDB().catch((error) => {
