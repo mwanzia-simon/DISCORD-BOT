@@ -24,7 +24,10 @@ import {
   handleNextClass,
 } from "./commands/schedule.command.js";
 
-import { handleAddReminder, handleReminders } from "./commands/reminder.command.js";
+import {
+  handleAddReminder,
+  handleReminders,
+} from "./commands/reminder.command.js";
 
 import { connectDB } from "./config/db.js";
 
@@ -72,8 +75,12 @@ client.on("messageCreate", (message) => {
   if (message.author.bot) return;
 
   const isDirectMessage = !message.guildId;
-  const mentionPattern = client.user ? new RegExp(`<@!?${client.user.id}>`, "g") : null;
-  const mentionsNeuron = Boolean(client.user && message.mentions.has(client.user));
+  const mentionPattern = client.user
+    ? new RegExp(`<@!?${client.user.id}>`, "g")
+    : null;
+  const mentionsNeuron = Boolean(
+    client.user && message.mentions.has(client.user),
+  );
   const startsWithNeuron = /^neuron\b[,:]?/i.test(message.content.trim());
   if (isDirectMessage || mentionsNeuron || startsWithNeuron) {
     const naturalInput = message.content
@@ -142,15 +149,17 @@ client.on("messageCreate", (message) => {
   }
 });
 
-connectDB().catch((error) => {
-  console.error("❌ MongoDB connection failed:", error);
-});
+const startBot = async () => {
+  try {
+    await connectDB();
 
-client
-  .login(process.env.BOT_TOKEN)
-  .then(() => {
+    await client.login(process.env.BOT_TOKEN);
+
     console.log("🤖 Discord login successful!");
-  })
-  .catch((error) => {
-    console.error("❌ Discord login failed:", error);
-  });
+  } catch (error) {
+    console.error("❌ Failed to start Neuron:", error);
+    process.exit(1);
+  }
+};
+
+startBot();
