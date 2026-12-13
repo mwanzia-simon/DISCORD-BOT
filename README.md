@@ -47,6 +47,7 @@ It helps students keep track of **tasks, assignments, deadlines, class schedules
 | Command | Description             |
 | ------- | ----------------------- |
 | `!help` | Show available commands |
+| `!ask <question>` | Ask an AI question through OpenRouter |
 
 ###  Tasks
 
@@ -192,9 +193,12 @@ Copy `.env.example` to `.env` in the project root, then replace the placeholder 
 BOT_TOKEN=your_discord_bot_token
 MONGO_URI=your_mongodb_connection_string
 PORT=3000
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=openrouter/auto
 ```
 
 `PORT` is optional and defaults to `3000`.
+`OPENROUTER_API_KEY` is required for `!ask`. `OPENROUTER_MODEL` is optional and defaults to OpenRouter Auto; set it to a model slug from the [OpenRouter model catalog](https://openrouter.ai/models) to choose a specific model.
 
 ### 4. Start the backend
 

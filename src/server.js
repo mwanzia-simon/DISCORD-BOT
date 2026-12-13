@@ -10,6 +10,7 @@ import {
 } from "./commands/task.command.js";
 
 import { handleHelp } from "./commands/help.command.js";
+import { handleAsk } from "./commands/ask.command.js";
 import {
   handleAddAssignment,
   handleAssignments,
@@ -119,6 +120,9 @@ client.on("messageCreate", (message) => {
   }
   if (message.content === "!help") {
     handleHelp(message);
+  }
+  if (message.content === "!ask" || message.content.startsWith("!ask ")) {
+    handleAsk(message);
   }
 });
 
