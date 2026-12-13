@@ -1,5 +1,18 @@
 import { addMinutes, addHours, addDays } from "date-fns";
-import { addReminder } from "../services/reminder.service.js";
+import { addReminder, getReminders } from "../services/reminder.service.js";
+
+export async function handleReminders(message) {
+  const reminders = await getReminders(message.author.id);
+  if (reminders.length === 0) {
+    await message.reply("⏰ You don't have any active reminders.");
+    return;
+  }
+
+  const list = reminders
+    .map((reminder, index) => `${index + 1}. **${reminder.message}** — ${reminder.remindAt.toLocaleString()}`)
+    .join("\n");
+  await message.reply(`⏰ **Your Active Reminders**\n\n${list}`);
+}
 
 export async function handleAddReminder(message) {
   const input = message.content

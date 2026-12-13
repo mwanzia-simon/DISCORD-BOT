@@ -19,6 +19,7 @@ export function handleHelp(message) {
 
 🧠 **AI**
 \`!ask <question>\` — Ask Neuron a question using OpenRouter
+Address Neuron by name or mention it to use natural language, e.g. “Neuron, add a task to review my notes.”
 
 💡 **Examples**
 \`!addtask Finish OOP assignment\`

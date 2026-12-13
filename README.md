@@ -49,6 +49,8 @@ It helps students keep track of **tasks, assignments, deadlines, class schedules
 | `!help` | Show available commands |
 | `!ask <question>` | Ask an AI question through OpenRouter |
 
+You can also address the bot in plain language in a direct message, by mentioning it, or by starting a server message with `Neuron`. For example: `Neuron, add a task to review my notes` or `Neuron, remind me in 30 minutes to take a break`. Natural language requests use OpenRouter to identify the action; the bot then runs its existing command handler.
+
 ###  Tasks
 
 | Command            | Description              |

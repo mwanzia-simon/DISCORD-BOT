@@ -11,6 +11,7 @@ import {
 
 import { handleHelp } from "./commands/help.command.js";
 import { handleAsk } from "./commands/ask.command.js";
+import { handleNaturalLanguage } from "./commands/natural-language.command.js";
 import {
   handleAddAssignment,
   handleAssignments,
@@ -24,7 +25,7 @@ import {
   handleNextClass,
 } from "./commands/schedule.command.js";
 
-import { handleAddReminder } from "./commands/reminder.command.js";
+import { handleAddReminder, handleReminders } from "./commands/reminder.command.js";
 
 import { connectDB } from "./config/db.js";
 
@@ -70,6 +71,19 @@ client.on("shardDisconnect", (event, shardId) => {
 client.on("messageCreate", (message) => {
   // To prevent the bot from replaying to his messages
   if (message.author.bot) return;
+
+  const isDirectMessage = !message.guildId;
+  const mentionPattern = client.user ? new RegExp(`<@!?${client.user.id}>`, "g") : null;
+  const mentionsNeuron = Boolean(client.user && message.mentions.has(client.user));
+  const startsWithNeuron = /^neuron\b[,:]?/i.test(message.content.trim());
+  if (isDirectMessage || mentionsNeuron || startsWithNeuron) {
+    const naturalInput = message.content
+      .replace(mentionPattern || /$^/, "")
+      .replace(/^neuron\b[,:]?/i, "")
+      .trim();
+    handleNaturalLanguage(message, naturalInput);
+    return;
+  }
 
   if (message.content === "!hello") {
     message.reply("Hello, my name is Neuron! 👋");
@@ -117,6 +131,9 @@ client.on("messageCreate", (message) => {
   // Reminder functions
   if (message.content.startsWith("!remind")) {
     handleAddReminder(message);
+  }
+  if (message.content === "!reminders") {
+    handleReminders(message);
   }
   if (message.content === "!help") {
     handleHelp(message);
