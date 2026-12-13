@@ -2,7 +2,7 @@
 
 **Neuron** is a Discord-based student productivity bot designed to help university students manage their everyday academic tasks directly from Discord.
 
-**Live site:** [neuron-discord-bot.vercel.app](https://neuron-discord-bot.vercel.app)
+**Live site:** [neurondiscordbot.onrender.com](https://neurondiscordbot.onrender.com/)
 
 ![banner_image](./docs/neuron.png)
 
@@ -166,48 +166,56 @@ Supported time formats:
 * **date-fns** — Date and time handling
 * **node-cron** — Background reminder scheduling
 * **dotenv** — Environment variable management
-* **Vercel** — Static landing page hosting
-* **Render** — Discord bot background worker
+* **Docker** — Bot containerization
+* **Fly.io** — Discord bot deployment
+* **Render** — Static landing page hosting
 
 ##  Project Structure
 
 ```text
-src/
-├── commands/
-│   ├── assignment.command.js
-│   ├── ask.command.js
-│   ├── help.command.js
-│   ├── natural-language.command.js
-│   ├── reminder.command.js
-│   ├── schedule.command.js
-│   └── task.command.js
-│
-├── config/
-│   └── db.js
-│
-├── models/
-│   ├── assignment.model.js
-│   ├── reminder.model.js
-│   ├── schedule.model.js
-│   └── task.model.js
-│
-├── services/
-│   ├── assignment.service.js
-│   ├── openrouter.service.js
-│   ├── reminder.scheduler.js
-│   ├── reminder.service.js
-│   ├── schedule.service.js
-│   └── task.service.js
-│
-├── validations/
-│   ├── assignment.validation.js
-│   └── schedule.validation.js
-│
-└── server.js
-
-public/          Static landing page and assets (Vercel)
-render.yaml      Render background worker configuration
-vercel.json      Vercel static output configuration
+DISCORD-BOT/
+├── docs/
+│   └── neuron.png
+├── public/
+│   ├── assets/
+│   │   └── favicon.png
+│   └── index.html
+├── src/
+│   ├── commands/
+│   │   ├── assignment.command.js
+│   │   ├── ask.command.js
+│   │   ├── help.command.js
+│   │   ├── natural-language.command.js
+│   │   ├── reminder.command.js
+│   │   ├── schedule.command.js
+│   │   └── task.command.js
+│   ├── config/
+│   │   └── db.js
+│   ├── models/
+│   │   ├── Assignment.js
+│   │   ├── Reminder.js
+│   │   ├── Schedule.js
+│   │   └── Task.js
+│   ├── services/
+│   │   ├── assignment.service.js
+│   │   ├── openrouter.service.js
+│   │   ├── reminder.scheduler.js
+│   │   ├── reminder.service.js
+│   │   ├── schedule.service.js
+│   │   └── task.service.js
+│   ├── utils/
+│   │   └── date.js
+│   ├── validations/
+│   │   ├── assignment.validation.js
+│   │   ├── schedule.validation.js
+│   │   └── task.validation.js
+│   └── server.js
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── fly.toml
+├── package.json
+└── package-lock.json
 ```
 
 ##  Getting Started
@@ -257,17 +265,15 @@ similar to:
 
 ### 5. Deploy the landing page and bot separately
 
-The website and bot use separate deployments from this repository. The Vercel configuration publishes only `public/`; the Render configuration starts only the bot worker.
+The website and bot use separate deployments from this repository. The static landing page is stored in `public/`, while the bot is containerized with the root `Dockerfile` and deployed with `fly.toml`.
 
-#### Landing page on Vercel
+#### Landing page on Render
 
-Connect the repository to Vercel with the repository root as the project root. `vercel.json` selects the static “Other” preset, skips dependency installation and the build step, and publishes `public/`. The landing page does not need bot secrets or a running backend.
+Connect the repository to Render as a static site and publish the `public/` directory. The landing page does not need bot secrets or a running backend.
 
-#### Discord bot on Render
+#### Discord bot on Fly.io
 
-Create a Render Blueprint from this repository using `render.yaml`. It defines a continuously running Node background worker with `npm ci` and `npm start`. Add `BOT_TOKEN`, `MONGO_URI`, and `OPENROUTER_API_KEY` when Render prompts for the secret values; `OPENROUTER_MODEL` is set to `openrouter/auto` by default.
-
-The worker uses Render's `0.5c-512mb` plan, which is a paid, always-on service. If the current bot is running as a Render web service, pause that service's automatic deploy before pushing this change so it doesn't restart without an HTTP server. Then create and verify the worker; Render does not allow changing an existing service's type. Remove the old web service from the Render dashboard after the worker is online.
+Deploy the container with Fly.io using the included `Dockerfile` and `fly.toml`. Configure `BOT_TOKEN`, `MONGO_URI`, and `OPENROUTER_API_KEY` as Fly.io secrets. `OPENROUTER_MODEL` defaults to `openrouter/auto`.
 
 ##  Architecture
 
